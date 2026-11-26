@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>Ibt6JpPatch.App</RootNamespace>
+    <AssemblyName>12ibt6-JapanesePatch</AssemblyName>
+    <AssemblyTitle>12 is Better Than 6 日本語化パッチ</AssemblyTitle>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Original icon (drawn with Noto Serif CJK JP, OFL); contains no game assets. -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <ApplicationDefaultFont>Yu Gothic UI, 9.75pt</ApplicationDefaultFont>
+  </PropertyGroup>
+
+  <!-- Release ZIP: one self-contained exe (no .NET install needed). See build/package.ps1. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ibt6JpPatch.Core\Ibt6JpPatch.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Development runs (dotnet run): the font next to the exe as in the release ZIP. The ZIP itself gets it from build/package.ps1. -->
+  <ItemGroup Condition="'$(Configuration)' == 'Debug' and Exists('..\..\third_party\noto-cjk\NotoSerifCJKjp-Regular.otf')">
+    <None Include="..\..\third_party\noto-cjk\NotoSerifCJKjp-Regular.otf" Link="data\NotoSerifCJKjp-Regular.otf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Ibt6JpPatch.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The translation data (Japanese text + hashes only; no original game text). -->
+    <EmbeddedResource Include="..\..\translation\ja.json" LogicalName="Ibt6JpPatch.translation.ja.json" Link="Resources\ja.json" />
+  </ItemGroup>
+
+</Project>

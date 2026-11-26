@@ -1,0 +1,17 @@
+# Build outputs
+bin/
+obj/
+artifacts/
+*.user
+.vs/
+.vscode/
+
+# Never commit the game's own files or its original text: they are not ours to redistribute.
+_work/
+localization.csv
+data.win
+NotoSerifCJKsc-Regular.otf
+*.tsv
+
+# Third-party binaries fetched by build/fetch-font.ps1 (pinned by SHA-256)
+third_party/noto-cjk/*.otf
